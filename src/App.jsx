@@ -2,54 +2,59 @@ import { useCallback, useEffect, useState } from "react";
 import "./App.css";
 import AddRoutineForm from "./components/AddRoutineForm";
 import UserList from "./components/UserList";
+import Test from "./components/Test";
 
-const users1 = [
-	{
-		id: 1,
-		name: "karim",
-		tasks: [
-			{ id: 1, title: "coding", status: true },
-			{ id: 2, title: "sport", status: false },
-		],
-	},
-	{
-		id: 2,
-		name: "ayoub",
-		tasks: [
-			{ id: 1, title: "coding", status: true },
-			{ id: 2, title: "sport", status: false },
-		],
-	},
-	{
-		id: 3,
-		name: "malak",
-		tasks: [
-			{ id: 1, title: "coding", status: true },
-			{ id: 2, title: "sport", status: false },
-		],
-	},
-	{
-		id: 4,
-		name: "aya",
-		tasks: [
-			{ id: 1, title: "coding", status: true },
-			{ id: 2, title: "sport", status: false },
-		],
-	},
-];
 function App() {
+	const users1 = [
+		{
+			id: 1,
+			name: "karim",
+			tasks: [
+				{ id: 1, title: "coding", status: true },
+				{ id: 2, title: "sport", status: false },
+			],
+		},
+		{
+			id: 2,
+			name: "ayoub",
+			tasks: [
+				{ id: 1, title: "coding", status: true },
+				{ id: 2, title: "sport", status: false },
+			],
+		},
+		{
+			id: 3,
+			name: "malak",
+			tasks: [
+				{ id: 1, title: "coding", status: true },
+				{ id: 2, title: "sport", status: false },
+			],
+		},
+		{
+			id: 4,
+			name: "aya",
+			tasks: [
+				{ id: 1, title: "coding", status: true },
+				{ id: 2, title: "sport", status: false },
+			],
+		},
+	];
 	const [users, setUsers] = useState([]);
 	useEffect(() => {
-		// localStorage.setItem("users", JSON.stringify(users1));
 		setUsers(JSON.parse(localStorage.getItem("users")));
+		if (!users) {
+			console.log("dfsdfd");
+			localStorage.setItem("users", JSON.stringify(users1));
+			setUsers(JSON.parse(localStorage.getItem("users")));
+		}
 	}, []);
 
 	const handleClickEvent = useCallback((userName, task) => {
 		let lastId;
 		setUsers(
 			users.map((user) => {
-				lastId = user.tasks[user.tasks.length - 1]?.id || 0;
 				if (user.name == userName) {
+					lastId = user.tasks[user.tasks.length - 1]?.id || 0;
 					user.tasks = [
 						...user.tasks,
 						{
@@ -58,7 +63,7 @@ function App() {
 							status: false,
 						},
 					];
-					console.log(user.tasks);
+					// console.log(user.tasks);
 					localStorage.setItem("users", JSON.stringify(users));
 				}
 				return user;
@@ -104,6 +109,7 @@ function App() {
 			<AddRoutineForm users={users} onAdd={handleClickEvent} />
 
 			<UserList users={users} onRemove={removeTask} onUpdate={updateTask} />
+			{/* <Test /> */}
 		</div>
 	);
 }

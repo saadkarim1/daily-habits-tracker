@@ -7,7 +7,12 @@ const colors = [
 	{ primary: "#FBC6C6", seconday: "#D42117" },
 	{ primary: "#C9E3FF", seconday: "#00498C" },
 ];
+
+
+
 const UserCard = ({ user, onRemove, onUpdate }) => {
+
+	
 	const TasksLength = user.tasks.length;
 	const completedTasksLength = user.tasks.filter(
 		(item) => item.status == true

@@ -1,15 +1,14 @@
 import React, { useCallback } from "react";
 import UserCard from "./UserCard";
 
-const UserList = ({ users, onRemove, userId, onUpdate }) => {
+const UserList = ({ users, onRemove, onUpdate }) => {
 	return (
 		<div className=' flex items-start justify-between'>
-			{users.map((user, index) => (
+			{users?.map((user) => (
 				<UserCard
 					user={user}
-					key={index}
+					key={user.id}
 					onRemove={onRemove}
-					userId={userId}
 					onUpdate={onUpdate}
 				/>
 			))}
